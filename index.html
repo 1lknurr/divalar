@@ -17,68 +17,79 @@
 }
 
 body {
-    background: #fff4f9;
+    background:
+        radial-gradient(circle at 15% 20%, #ffe0f0 0%, transparent 35%),
+        radial-gradient(circle at 85% 70%, #f9d9ff 0%, transparent 35%),
+        linear-gradient(135deg, #fff4f9, #fff0f8, #fff7fc);
     color: #713b55;
     font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
 }
 
-/* PEMBE ARKA PLAN SÜSLEMELERİ */
+/* ✨ ANİMASYONLU KOKOŞ ARKA PLAN ✨ */
 
-body::before {
-    content: "";
+.sparkles {
     position: fixed;
     inset: 0;
-    pointer-events: none;
-    z-index: 5;
-    opacity: 0.65;
-    background-image:
-        radial-gradient(circle, #ffffff 1px, transparent 2px),
-        radial-gradient(circle, #ff8fc4 1.5px, transparent 2.5px),
-        radial-gradient(circle, #ffd700 1px, transparent 2px);
-    background-size: 75px 85px, 110px 120px, 145px 135px;
-    background-position: 10px 15px, 40px 55px, 80px 20px;
-    animation: sparkle 4s ease-in-out infinite alternate;
-}
-
-@keyframes sparkle {
-    from { opacity: 0.3; }
-    to { opacity: 0.85; }
-}
-
-/* UÇUŞAN KALP VE YILDIZLAR */
-
-.decorations {
-    position: fixed;
-    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     overflow: hidden;
-    z-index: 6;
+    z-index: 20;
 }
 
-.decoration {
+.sparkle {
     position: absolute;
-    bottom: -50px;
-    animation: floatUp linear infinite;
+    color: #ff8fbd;
     opacity: 0;
-    filter: drop-shadow(0 0 5px #ff9bc9);
+    animation: twinkle 3s infinite ease-in-out;
 }
 
-@keyframes floatUp {
+.sparkle:nth-child(odd) {
+    color: #e7a5ff;
+}
+
+.sparkle:nth-child(3n) {
+    color: #ffb6d9;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.6) rotate(0deg);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.2) rotate(45deg);
+    }
+}
+
+.heart {
+    position: absolute;
+    color: #ff9bc9;
+    font-size: 10px;
+    opacity: 0;
+    animation: floatHeart 7s infinite ease-in-out;
+}
+
+@keyframes floatHeart {
     0% {
-        transform: translateY(0) rotate(0deg);
+        transform: translateY(15px) rotate(-15deg);
         opacity: 0;
     }
-    15% {
-        opacity: 0.8;
+    30% {
+        opacity: 0.7;
     }
-    85% {
+    70% {
         opacity: 0.8;
     }
     100% {
-        transform: translateY(-115vh) rotate(35deg);
+        transform: translateY(-35px) rotate(20deg);
         opacity: 0;
     }
 }
+
+/* HEADER */
 
 header {
     background: linear-gradient(135deg, #ffc5df, #ff8fbd);
@@ -109,6 +120,7 @@ nav {
     gap: 30px;
     flex-wrap: wrap;
     box-shadow: 0 3px 10px #e9b6ce44;
+    position: relative;
 }
 
 nav a {
@@ -121,6 +133,8 @@ nav a {
 nav a:hover {
     color: #ff1493;
 }
+
+/* HERO */
 
 .hero {
     margin: 30px auto;
@@ -157,6 +171,8 @@ nav a:hover {
     margin-top: 10px;
 }
 
+/* INTRO */
+
 .intro {
     text-align: center;
     padding: 40px 15px;
@@ -180,6 +196,8 @@ nav a:hover {
     color: #d63384;
     margin: 35px 0;
 }
+
+/* CATEGORIES */
 
 .categories {
     display: grid;
@@ -211,6 +229,8 @@ nav a:hover {
     padding: 17px;
     color: #d63384;
 }
+
+/* OUTFITS */
 
 .outfits {
     display: grid;
@@ -249,6 +269,8 @@ nav a:hover {
     margin: 5px;
 }
 
+/* FOOTER */
+
 footer {
     background: #ffc5df;
     text-align: center;
@@ -256,6 +278,8 @@ footer {
     color: #9b426d;
     font-size: 13px;
 }
+
+/* MOBİL */
 
 @media(max-width: 600px) {
     .hero img {
@@ -271,28 +295,47 @@ footer {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body::before,
-    .decoration {
-        animation: none;
-    }
-}
 </style>
 </head>
 
 <body>
 
-<!-- HAREKETLİ SÜSLEMELER -->
-<div class="decorations" aria-hidden="true">
-    <span class="decoration" style="left:5%; animation-duration:13s; animation-delay:0s;">💗</span>
-    <span class="decoration" style="left:15%; animation-duration:17s; animation-delay:3s;">✨</span>
-    <span class="decoration" style="left:25%; animation-duration:14s; animation-delay:6s;">⭐</span>
-    <span class="decoration" style="left:38%; animation-duration:18s; animation-delay:2s;">💕</span>
-    <span class="decoration" style="left:50%; animation-duration:15s; animation-delay:5s;">✨</span>
-    <span class="decoration" style="left:62%; animation-duration:16s; animation-delay:1s;">💖</span>
-    <span class="decoration" style="left:74%; animation-duration:14s; animation-delay:4s;">⭐</span>
-    <span class="decoration" style="left:86%; animation-duration:19s; animation-delay:7s;">💗</span>
-    <span class="decoration" style="left:95%; animation-duration:15s; animation-delay:2s;">✨</span>
+<!-- 💗 UÇUŞAN YILDIZLAR VE KALPLER -->
+
+<div class="sparkles">
+
+    <span class="sparkle" style="top:5%;left:8%;font-size:12px;animation-delay:0s;">✧</span>
+    <span class="sparkle" style="top:15%;left:25%;font-size:9px;animation-delay:1s;">✦</span>
+    <span class="sparkle" style="top:30%;left:12%;font-size:13px;animation-delay:2s;">✧</span>
+    <span class="sparkle" style="top:45%;left:90%;font-size:11px;animation-delay:.5s;">✦</span>
+    <span class="sparkle" style="top:65%;left:7%;font-size:10px;animation-delay:1.5s;">✧</span>
+    <span class="sparkle" style="top:80%;left:85%;font-size:14px;animation-delay:2.5s;">✦</span>
+    <span class="sparkle" style="top:92%;left:40%;font-size:10px;animation-delay:.8s;">✧</span>
+    <span class="sparkle" style="top:20%;left:75%;font-size:12px;animation-delay:1.8s;">✦</span>
+    <span class="sparkle" style="top:55%;left:55%;font-size:9px;animation-delay:2.2s;">✧</span>
+    <span class="sparkle" style="top:75%;left:30%;font-size:13px;animation-delay:1.2s;">✦</span>
+    <span class="sparkle" style="top:10%;left:95%;font-size:10px;animation-delay:2.7s;">✧</span>
+    <span class="sparkle" style="top:38%;left:42%;font-size:12px;animation-delay:.7s;">✦</span>
+    <span class="sparkle" style="top:88%;left:70%;font-size:9px;animation-delay:1.7s;">✧</span>
+    <span class="sparkle" style="top:50%;left:20%;font-size:11px;animation-delay:2.4s;">✦</span>
+    <span class="sparkle" style="top:25%;left:60%;font-size:10px;animation-delay:.4s;">✧</span>
+    <span class="sparkle" style="top:70%;left:95%;font-size:12px;animation-delay:1.4s;">✦</span>
+    <span class="sparkle" style="top:95%;left:15%;font-size:9px;animation-delay:2.1s;">✧</span>
+    <span class="sparkle" style="top:35%;left:80%;font-size:13px;animation-delay:.9s;">✦</span>
+    <span class="sparkle" style="top:60%;left:65%;font-size:10px;animation-delay:1.9s;">✧</span>
+    <span class="sparkle" style="top:12%;left:45%;font-size:11px;animation-delay:2.9s;">✦</span>
+
+    <span class="heart" style="top:20%;left:18%;animation-delay:0s;">♡</span>
+    <span class="heart" style="top:45%;left:75%;animation-delay:2s;">♥</span>
+    <span class="heart" style="top:70%;left:15%;animation-delay:3s;">♡</span>
+    <span class="heart" style="top:85%;left:55%;animation-delay:1s;">♥</span>
+    <span class="heart" style="top:12%;left:85%;animation-delay:4s;">♡</span>
+    <span class="heart" style="top:55%;left:35%;animation-delay:2.5s;">♥</span>
+    <span class="heart" style="top:90%;left:90%;animation-delay:1.5s;">♡</span>
+    <span class="heart" style="top:32%;left:50%;animation-delay:3.5s;">♥</span>
+    <span class="heart" style="top:65%;left:95%;animation-delay:4.5s;">♡</span>
+    <span class="heart" style="top:8%;left:35%;animation-delay:2.8s;">♥</span>
+
 </div>
 
 <header>
