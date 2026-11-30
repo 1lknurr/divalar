@@ -2,90 +2,315 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benim Web Sitem</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Divalar Kulübü 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff4f9;
+    color: #713b55;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    background: linear-gradient(135deg, #ffc5df, #ff8fbd);
+    padding: 45px 15px;
+    text-align: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: #a52262;
+    font-weight: bold;
+}
+
+header p {
+    color: #92365f;
+    font-size: 16px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+nav {
+    background: white;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 10px #e9b6ce44;
+}
+
+nav a {
+    text-decoration: none;
+    color: #bd4780;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ff1493;
+}
+
+.hero {
+    margin: 30px auto;
+    width: 92%;
+    max-width: 1250px;
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 570px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 50px 30px;
+    background: linear-gradient(transparent, #45132eaa);
+    color: white;
+}
+
+.hero-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.hero-text p {
+    margin-top: 10px;
+}
+
+.intro {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    color: #dc5595;
+    font-size: 35px;
+}
+
+.intro p {
+    margin-top: 12px;
+    color: #a76b88;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #d63384;
+    margin: 35px 0;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    padding: 0 6%;
+}
+
+.category {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 18px #e9b6ce55;
+    transition: .3s;
+}
+
+.category:hover {
+    transform: translateY(-8px);
+}
+
+.category img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+}
+
+.category h3 {
+    padding: 17px;
+    color: #d63384;
+}
+
+.outfits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 0 6% 60px;
+}
+
+.outfit {
+    background: white;
+    padding: 12px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #e9b6ce55;
+    transition: .3s;
+}
+
+.outfit:hover {
+    transform: translateY(-6px);
+}
+
+.outfit img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.outfit h3 {
+    color: #d63384;
+    margin: 12px 5px 5px;
+}
+
+.outfit p {
+    color: #a76b88;
+    font-size: 13px;
+    margin: 5px;
+}
+
+footer {
+    background: #ffc5df;
+    text-align: center;
+    padding: 30px;
+    color: #9b426d;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .hero img {
+        height: 400px;
+    }
+
+    .hero-text h2 {
+        font-size: 30px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <h2 class="logo">MyWebsite.</h2>
+    <div class="logo">
+        🎀 DİVALAR KULÜBÜNE HOŞGELDİNİZ 🎀
+    </div>
 
-    <nav>
-        <a href="#home">Ana Sayfa</a>
-        <a href="#about">Hakkımda</a>
-        <a href="#projects">Projeler</a>
-        <a href="#contact">İletişim</a>
-    </nav>
+    <p>Divalar için doğru adres ♡</p>
 </header>
 
-<section id="home" class="hero">
+<nav>
+    <a href="#home">ANA SAYFA</a>
+    <a href="#categories">KOMBİNLER</a>
+    <a href="#outfits">İLHAM AL</a>
+    <a href="#about">HAKKIMIZDA</a>
+</nav>
 
-    <div class="hero-content">
-        <h1>Merhaba, Ben <span>DİVA</span></h1>
+<section class="hero" id="home">
 
-        <p>
-            Kendi dünyama hoş geldin!
-            Burada projelerimi, çalışmalarımı
-            ve fikirlerimi keşfedebilirsin.
-        </p>
+    <img src="kapak.jpg" alt="Moda ve kombin">
 
-        <a href="#projects" class="btn">Projelerimi Keşfet</a>
-    </div>
-
-    <div class="hero-image">
-        <img src="images/oar2.jpg" alt="Ana sayfa fotoğrafım">
+    <div class="hero-text">
+        <h2>Be Your Own Diva! 💗</h2>
+        <p>Tarzını yarat, ışığını yansıt!</p>
     </div>
 
 </section>
 
-<section id="about">
-    <h2>Hakkımda</h2>
-
-    <p>
-        Web tasarımı ve yazılım geliştirme ile ilgileniyorum.
-        Kendimi sürekli geliştiriyor ve yeni projeler üretiyorum.
-    </p>
+<section class="intro">
+    <h2>Hey Diva! 💋</h2>
+    <p>En güzel kombinler, en tatlı fikirler ve biraz da pembe enerji!</p>
 </section>
 
-<section id="projects">
-    <h2>Projelerim</h2>
+<h2 class="section-title" id="categories">
+    ✨ Kombin Dünyası ✨
+</h2>
 
-    <div class="projects">
+<section class="categories">
 
-        <div class="project">
-            <h3>Proje 1</h3>
-            <p>İlk web sitesi projem.</p>
-        </div>
-
-        <div class="project">
-            <h3>Proje 2</h3>
-            <p>Modern tasarımlı uygulamam.</p>
-        </div>
-
-        <div class="project">
-            <h3>Proje 3</h3>
-            <p>Yeni geliştirdiğim projem.</p>
-        </div>
-
+    <div class="category">
+        <img src="gunluk.jpg" alt="Günlük kombin">
+        <h3>♡ Günlük Kombinler</h3>
     </div>
+
+    <div class="category">
+        <img src="okul.jpg" alt="Okul kombini">
+        <h3>♡ Okul Stili</h3>
+    </div>
+
+    <div class="category">
+        <img src="sik.jpg" alt="Şık kombin">
+        <h3>♡ Şık Kombinler</h3>
+    </div>
+
+    <div class="category">
+        <img src="yaz.jpg" alt="Yaz kombini">
+        <h3>♡ Summer Vibes</h3>
+    </div>
+
 </section>
 
-<section id="contact">
-    <h2>İletişim</h2>
-    <p>Benimle iletişime geçebilirsin.</p>
+<h2 class="section-title" id="outfits">
+    💗 Diva Outfit Inspiration 💗
+</h2>
 
-    <a href="mailto:mail@example.com" class="btn">
-        E-posta Gönder
-    </a>
+<section class="outfits">
+
+    <div class="outfit">
+        <img src="kombin1.jpg" alt="Kombin 1">
+        <h3>Pink Girl Outfit 🎀</h3>
+        <p>Pembe tonlarıyla tatlı ve zarif bir görünüm.</p>
+    </div>
+
+    <div class="outfit">
+        <img src="kombin2.jpg" alt="Kombin 2">
+        <h3>Casual Day ☁️</h3>
+        <p>Günlük hayatta rahat ve havalı bir stil.</p>
+    </div>
+
+    <div class="outfit">
+        <img src="kombin3.jpg" alt="Kombin 3">
+        <h3>That Girl Look ✨</h3>
+        <p>Minimal ama dikkat çekici kombin önerisi.</p>
+    </div>
+
+</section>
+
+<section class="intro" id="about">
+    <h2>Bir Diva'nın Tarzı Başkadır! 💌</h2>
+    <p>Moda sadece kıyafet değil, kendini ifade etmenin en güzel yoludur.</p>
 </section>
 
 <footer>
-    <p>© 2026 MyWebsite. Tüm hakları saklıdır.</p>
+    Made with ♥ for all divas 🎀
+    <br><br>
+    © 2026 Divalar Kulübü
 </footer>
-
-<script src="script.js"></script>
 
 </body>
 </html>
