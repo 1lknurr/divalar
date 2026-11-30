@@ -22,10 +22,69 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+/* PEMBE ARKA PLAN SÜSLEMELERİ */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.65;
+    background-image:
+        radial-gradient(circle, #ffffff 1px, transparent 2px),
+        radial-gradient(circle, #ff8fc4 1.5px, transparent 2.5px),
+        radial-gradient(circle, #ffd700 1px, transparent 2px);
+    background-size: 75px 85px, 110px 120px, 145px 135px;
+    background-position: 10px 15px, 40px 55px, 80px 20px;
+    animation: sparkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.3; }
+    to { opacity: 0.85; }
+}
+
+/* UÇUŞAN KALP VE YILDIZLAR */
+
+.decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 6;
+}
+
+.decoration {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    filter: drop-shadow(0 0 5px #ff9bc9);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
 header {
     background: linear-gradient(135deg, #ffc5df, #ff8fbd);
     padding: 45px 15px;
     text-align: center;
+    position: relative;
 }
 
 .logo {
@@ -211,10 +270,30 @@ footer {
         gap: 15px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .decoration {
+        animation: none;
+    }
+}
 </style>
 </head>
 
 <body>
+
+<!-- HAREKETLİ SÜSLEMELER -->
+<div class="decorations" aria-hidden="true">
+    <span class="decoration" style="left:5%; animation-duration:13s; animation-delay:0s;">💗</span>
+    <span class="decoration" style="left:15%; animation-duration:17s; animation-delay:3s;">✨</span>
+    <span class="decoration" style="left:25%; animation-duration:14s; animation-delay:6s;">⭐</span>
+    <span class="decoration" style="left:38%; animation-duration:18s; animation-delay:2s;">💕</span>
+    <span class="decoration" style="left:50%; animation-duration:15s; animation-delay:5s;">✨</span>
+    <span class="decoration" style="left:62%; animation-duration:16s; animation-delay:1s;">💖</span>
+    <span class="decoration" style="left:74%; animation-duration:14s; animation-delay:4s;">⭐</span>
+    <span class="decoration" style="left:86%; animation-duration:19s; animation-delay:7s;">💗</span>
+    <span class="decoration" style="left:95%; animation-duration:15s; animation-delay:2s;">✨</span>
+</div>
 
 <header>
     <div class="logo">
