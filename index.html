@@ -6,1122 +6,841 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Divalar Kulübü 🎀</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --pink:#e99ab8;
+  --dark:#a65378;
+  --light:#fff1f6;
+  --pale:#fce3ed;
+  --text:#684354;
+  --white:#fffdfd;
 }
 
-html { scroll-behavior: smooth; }
+* { box-sizing:border-box; margin:0; padding:0; }
 
 body {
-    background:
-    radial-gradient(ellipse at 10% 15%, #ffe0f0, transparent 35%),
-    radial-gradient(ellipse at 90% 35%, #f6dfff, transparent 38%),
-    linear-gradient(135deg,#fff2f8,#fff8fc,#fcecff);
-    color: #713b55;
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
+  font-family:'Poppins',sans-serif;
+  background:#fff8fa;
+  color:var(--text);
 }
 
-button, select { font-family: inherit; }
-
-button { cursor: pointer; }
-
-:root {
-    --pink: #d63384;
-    --dark: #a52262;
-    --light: #ffe5f1;
-    --purple: #c58bdb;
-}
-
-/* ANİMASYONLAR */
-
-.sparkles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 30;
-    overflow: hidden;
-}
-
-.sparkle {
-    position: absolute;
-    color: #f58cbe;
-    animation: twinkle 3s infinite;
-    opacity: .4;
-}
-
-@keyframes twinkle {
-    50% { opacity: 1; transform: scale(1.5) rotate(25deg); }
-}
-
-.floating {
-    position: fixed;
-    pointer-events: none;
-    animation: float 7s infinite ease-in-out;
-    color: #ef91c0;
-    z-index: 1;
-}
-
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-35px); }
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* HEADER */
+button { font-family:inherit; cursor:pointer; }
 
 header {
-    background: linear-gradient(135deg,#ffc5df,#ff91bd);
-    text-align: center;
-    padding: 38px 15px;
+  background:#fffdfd;
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  box-shadow:0 3px 18px #d88da51c;
 }
 
 .logo {
-    font-family: 'Playfair Display',serif;
-    font-size: clamp(28px,5vw,48px);
-    color: #a52262;
+  font-family:'Playfair Display',serif;
+  color:var(--dark);
+  font-size:25px;
 }
 
-header p {
-    margin-top: 10px;
-    letter-spacing: 2px;
-    color: #92365f;
-}
-
-/* MENÜ */
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 25;
-    background: rgba(255,255,255,.96);
-    padding: 17px 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 23px;
-    box-shadow: 0 3px 15px #e9b6ce55;
-}
+nav { display:flex; gap:15px; flex-wrap:wrap; }
 
 nav a {
-    text-decoration: none;
-    color: #bd4780;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .3s;
+  color:var(--text);
+  text-decoration:none;
+  font-size:12px;
+  cursor:pointer;
 }
 
-nav a:hover {
-    color: #ff1493;
-    transform: translateY(-3px);
-}
+nav a:hover { color:var(--pink); }
 
-/* GENEL */
-
-section {
-    scroll-margin-top: 90px;
-}
-
-.section-title {
-    text-align: center;
-    font-family: 'Playfair Display',serif;
-    font-size: clamp(26px,4vw,36px);
-    color: var(--pink);
-    margin: 45px 0 25px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #a76b88;
-    margin: -12px 15px 30px;
-    font-size: 14px;
-}
-
-.container {
-    width: 90%;
-    max-width: 1150px;
-    margin: auto;
-}
-
-/* BUTONLAR */
-
-.btn {
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(135deg,#ec77ad,#d63384);
-    color: white;
-    padding: 13px 25px;
-    font-weight: 700;
-    transition: .3s;
-    box-shadow: 0 5px 15px #e9a6c755;
-}
-
-.btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px #e9a6c788;
-}
-
-.btn-light {
-    background: white;
-    color: var(--pink);
-    border: 1px solid #f6c1da;
-}
-
-/* FOTOĞRAF ALANLARI */
-
-.photo-placeholder {
-    width: 100%;
-    height: 230px;
-    background: linear-gradient(135deg,#ffe0ed,#f3dafa);
-    border: 2px dashed #e69bc0;
-    border-radius: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #b45c88;
-    padding: 15px;
-}
-
-.photo-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-/* ANA SAYFA */
+.container { width:min(1050px,90%); margin:auto; }
 
 .hero {
-    width: 90%;
-    max-width: 1250px;
-    margin: 30px auto;
-    min-height: 420px;
-    border-radius: 28px;
-    background: linear-gradient(135deg,#f8c4df,#e9c9f5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 45px 20px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 8px 30px #e9a6c755;
+  margin:30px auto 25px;
+  min-height:300px;
+  border-radius:28px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#f7dce7;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(255,240,246,.73),rgba(255,240,246,.73)),
+    url("ana-sayfa.jpg") center/cover;
 }
 
 .hero h1 {
-    font-family: 'Playfair Display',serif;
-    font-size: clamp(32px,6vw,58px);
-    color: #a52262;
+  font-family:'Playfair Display',serif;
+  color:var(--dark);
+  font-size:clamp(48px,8vw,76px);
 }
 
-.hero p {
-    margin: 18px 0 25px;
-    color: #8d4265;
-    font-size: 16px;
+.hero p { margin:12px 0 20px; font-size:14px; }
+
+.main-btn {
+  background:#d985a7;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:12px 23px;
+  font-weight:600;
 }
 
-.hero-content {
-    position: relative;
-    z-index: 2;
+.main-btn:hover { background:#b96388; }
+
+.section-title {
+  text-align:center;
+  margin:30px 0 20px;
 }
 
-/* MOTİVASYON */
-
-.quote-box {
-    max-width: 750px;
-    margin: auto;
-    padding: 35px 25px;
-    border-radius: 25px;
-    text-align: center;
-    background: rgba(255,255,255,.9);
-    box-shadow: 0 5px 25px #e9b6ce66;
-    border: 1px solid #ffd5e9;
+.section-title h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--dark);
+  font-size:30px;
 }
 
-.quote-box h3 {
-    font-family: 'Playfair Display',serif;
-    color: var(--pink);
-    font-size: 25px;
-    margin-bottom: 20px;
+.section-title p {
+  font-size:12px;
+  color:#997285;
+  margin-top:5px;
 }
 
-#quoteText {
-    font-size: 19px;
-    color: #94436b;
-    min-height: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 500;
-    animation: appear .4s;
+.home-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:35px;
 }
 
-/* KARTLAR */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 22px;
-    padding-bottom: 35px;
+.home-card {
+  background:white;
+  border:1px solid #f5dce6;
+  border-radius:20px;
+  padding:23px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 5px 18px #d88da510;
 }
 
-.card {
-    background: rgba(255,255,255,.94);
-    border: 1px solid #ffe0ef;
-    border-radius: 22px;
-    padding: 18px;
-    box-shadow: 0 5px 18px #e9b6ce55;
-    transition: .3s;
-    text-align: center;
+.home-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 22px #d88da525;
 }
 
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 10px 25px #e9a6c777;
+.home-card .emoji { font-size:29px; }
+
+.home-card h3 {
+  color:var(--dark);
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  margin:8px 0 5px;
 }
 
-.card h3 {
-    color: var(--pink);
-    margin: 14px 0 8px;
+.home-card p { font-size:11px; color:#997285; }
+
+.page {
+  display:none;
+  padding:25px 0 60px;
+  min-height:450px;
 }
 
-.card p {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #a76b88;
+.page.active { display:block; }
+
+.back-btn {
+  background:#f8e3ec;
+  color:var(--dark);
+  border:0;
+  border-radius:20px;
+  padding:9px 17px;
+  margin-bottom:22px;
+  font-size:12px;
 }
 
-/* SU SORUSU MODALI */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(75,25,55,.65);
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
+.panel {
+  background:white;
+  border:1px solid #f4dce6;
+  border-radius:22px;
+  padding:25px;
+  margin:15px 0;
+  box-shadow:0 5px 20px #d88da510;
 }
 
-.modal.active { display: flex; }
-
-.modal-content {
-    width: 100%;
-    max-width: 550px;
-    background: linear-gradient(135deg,#fff0f7,#fce5ff);
-    border-radius: 30px;
-    padding: 45px 25px;
-    text-align: center;
-    box-shadow: 0 10px 50px #0003;
-    animation: appear .4s;
+.panel h3 {
+  color:var(--dark);
+  font-family:'Playfair Display',serif;
+  margin-bottom:12px;
+  font-size:22px;
 }
 
-.modal-content h2 {
-    font-family: 'Playfair Display',serif;
-    color: #b52d72;
-    font-size: clamp(27px,5vw,37px);
-    margin: 20px 0;
+.panel p, .panel li {
+  font-size:13px;
+  line-height:1.9;
 }
 
-.modal-content p {
-    color: #a76b88;
-    margin-bottom: 25px;
+.panel ul { padding-left:20px; }
+
+.quote {
+  background:#fff0f5;
+  border-radius:18px;
+  text-align:center;
+  padding:35px 20px;
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:var(--dark);
+  margin:20px 0;
 }
 
-.modal-buttons {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.modal-result {
-    display: none;
-    margin-top: 22px;
-    padding: 20px;
-    border-radius: 18px;
-    background: white;
-    color: #a52262;
-    animation: appear .4s;
-}
-
-.modal-result.show { display: block; }
-
-.sad-mode .modal-content {
-    background: linear-gradient(135deg,#f0e5ee,#e8dff5);
-}
-
-.sad-mode .modal-result {
-    color: #78617d;
-}
-
-/* CİLT BAKIMI */
-
-.skin-panel {
-    max-width: 800px;
-    margin: auto;
-    background: white;
-    border-radius: 25px;
-    padding: 30px;
-    box-shadow: 0 5px 20px #e9b6ce55;
-    text-align: center;
+.small-btn {
+  background:#f4d5e1;
+  color:#974d6e;
+  border:0;
+  padding:10px 18px;
+  border-radius:22px;
+  margin-top:12px;
+  font-size:12px;
 }
 
 select {
-    width: 100%;
-    max-width: 400px;
-    padding: 14px;
-    border: 2px solid #f1bad5;
-    border-radius: 15px;
-    color: #a52262;
-    background: #fff7fb;
-    font-size: 15px;
-    margin: 20px auto;
+  width:100%;
+  padding:12px;
+  border:1px solid #e8bfd0;
+  border-radius:12px;
+  background:white;
+  color:var(--text);
+  margin:10px 0;
 }
 
 .routine {
-    display: none;
-    background: #fff2f8;
-    border-radius: 18px;
-    padding: 22px;
-    margin-top: 15px;
-    text-align: left;
-    animation: appear .4s;
-}
-
-.routine.show { display: block; }
-
-.routine h3 {
-    color: var(--pink);
-    margin-bottom: 12px;
-}
-
-.routine li {
-    margin: 12px 0 12px 20px;
-    line-height: 1.7;
-    color: #955371;
-}
-
-/* GÖREVLER */
-
-.task-box {
-    max-width: 750px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 25px;
-    box-shadow: 0 5px 20px #e9b6ce55;
+  background:#fff1f6;
+  border-radius:15px;
+  padding:18px;
+  margin-top:15px;
+  display:none;
 }
 
 .task {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px;
-    border-bottom: 1px solid #ffe0ef;
-    color: #995477;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid #f7e3eb;
+  font-size:13px;
 }
 
-.task input {
-    accent-color: #d63384;
-    width: 19px;
-    height: 19px;
-    cursor: pointer;
-}
+.task input { accent-color:#d985a7; }
 
 .progress {
-    height: 13px;
-    background: #fce1ed;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0;
+  height:10px;
+  background:#f7e1ea;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
 }
 
-.progress-bar {
-    width: 0;
-    height: 100%;
-    background: linear-gradient(90deg,#ff9bc8,#d63384);
-    transition: .4s;
+.progress div {
+  width:0;
+  height:100%;
+  background:#d985a7;
+  transition:.3s;
 }
 
-/* GLOW UP */
+.quiz-question { margin:20px 0; }
 
-.glow-box {
-    background: linear-gradient(135deg,#ffd8ea,#f0d5fa);
-    padding: 35px;
-    border-radius: 25px;
-    text-align: center;
+.quiz-question h3 {
+  color:var(--dark);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  margin-bottom:12px;
 }
 
-.glow-box h3 {
-    font-family: 'Playfair Display',serif;
-    color: #a52262;
-    font-size: 27px;
-    margin-bottom: 15px;
+.answer {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px 15px;
+  margin:8px 0;
+  background:#fff5f8;
+  border:1px solid #f2d6e1;
+  border-radius:13px;
+  color:var(--text);
+  font-size:13px;
 }
 
-/* KOMİK BÖLÜM */
-
-.funny {
-    max-width: 800px;
-    margin: auto;
-    background: #fff;
-    padding: 35px 20px;
-    text-align: center;
-    border: 2px dashed #ed9ec4;
-    border-radius: 25px;
+.answer:hover, .answer.selected {
+  background:#f7dce7;
+  border-color:#d985a7;
 }
 
-#funnyText {
-    font-size: 20px;
-    color: #b52d72;
-    margin: 20px 0;
-    min-height: 60px;
+.quiz-result {
+  display:none;
+  text-align:center;
+  padding:20px 0;
 }
 
-/* FOOTER */
+.quiz-result img {
+  width:min(100%,430px);
+  height:420px;
+  object-fit:cover;
+  border-radius:22px;
+  margin:18px auto;
+  display:block;
+  border:5px solid #f5dce6;
+}
+
+.quiz-result h2 {
+  color:var(--dark);
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+
+.photo-placeholder {
+  background:#fff0f5;
+  border:1px dashed #d995b1;
+  border-radius:16px;
+  min-height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  text-align:center;
+  font-size:12px;
+  color:#a45b7b;
+  padding:10px;
+}
+
+.photo-placeholder img {
+  width:100%;
+  height:100%;
+  min-height:145px;
+  object-fit:cover;
+}
 
 footer {
-    margin-top: 60px;
-    background: linear-gradient(135deg,#ffc5df,#f9c4e9);
-    text-align: center;
-    padding: 35px;
-    color: #9b426d;
-    font-size: 13px;
+  background:#fce5ee;
+  text-align:center;
+  padding:22px;
+  color:#995875;
+  font-size:12px;
 }
-
-/* KONFETİ */
-
-.confetti {
-    position: fixed;
-    top: -20px;
-    z-index: 200;
-    pointer-events: none;
-    animation: fall 3s linear forwards;
-    font-size: 23px;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
-    }
-}
-
-/* MOBİL */
 
 @media(max-width:650px) {
-    nav { gap: 13px; }
-    nav a { font-size: 10px; }
-    .hero { min-height: 350px; }
-    .hero p { font-size: 13px; }
-    .modal-content { padding: 30px 18px; }
-    .task-box { padding: 20px; }
+  header { justify-content:center; }
+  nav { justify-content:center; gap:11px; }
+  .home-grid { grid-template-columns:repeat(2,1fr); }
+  .photo-grid { grid-template-columns:repeat(2,1fr); }
+  .hero { min-height:260px; }
+  .quiz-result img { height:350px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="sparkles" id="sparkles"></div>
-
 <header>
-    <div class="logo">🎀 DİVALAR KULÜBÜ 🎀</div>
-    <p>Güzelliğin, bakımın ve özgüvenin adresi ♡</p>
+  <div class="logo">Divalar Kulübü 🎀</div>
+  <nav>
+    <a onclick="showPage('home')">Ana Sayfa</a>
+    <a onclick="showPage('quiz')">Diva Testi</a>
+    <a onclick="showPage('skincare')">Cilt Bakımı</a>
+  </nav>
 </header>
 
-<nav>
-    <a href="#home">ANA SAYFA</a>
-    <a href="#motivation">MOTİVASYON</a>
-    <a href="#skincare" data-gate="true">CİLT BAKIMI</a>
-    <a href="#tasks">GÜNLÜK GÖREVLER</a>
-    <a href="#glow">GLOW UP</a>
-    <a href="#hair">SAÇ BAKIMI</a>
-    <a href="#makeup">MAKYAJ</a>
-</nav>
+<main class="container">
 
 <!-- ANA SAYFA -->
+<section id="home" class="page active">
 
-<section class="hero" id="home">
-    <div class="hero-content">
-        <h1>HEY DİVA! 💋</h1>
-        <p>Biraz bakım, biraz motivasyon, bolca özgüven!</p>
-        <p>Çünkü sen kendinin en güzel projesisin. 🎀</p>
-        <a href="#motivation">
-            <button class="btn">KENDİNE BİR SÖZ VER ♡</button>
-        </a>
+  <div class="hero">
+    <div>
+      <h1>HEY DİVA!</h1>
+      <p>Kendinin en güzel hâline hoş geldin ♡<br>Bugün biraz kendimize vakit ayırıyoruz.</p>
+      <button class="main-btn" onclick="showPage('quiz')">Hangi Divasın? 🎀</button>
     </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Diva Dünyasına Hoş Geldin</h2>
+    <p>Keşfetmek istediğin bölüme dokun!</p>
+  </div>
+
+  <div class="home-grid">
+
+    <div class="home-card" onclick="showPage('quiz')">
+      <div class="emoji">💋</div>
+      <h3>Hangi Divasın?</h3>
+      <p>Kendini keşfetme testi</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('quote')">
+      <div class="emoji">💌</div>
+      <h3>Günün Sözü</h3>
+      <p>Bugünün motivasyonu</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('skincare')">
+      <div class="emoji">🧴</div>
+      <h3>Cilt Bakımı</h3>
+      <p>Cilt tipine özel rutin</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('tasks')">
+      <div class="emoji">📝</div>
+      <h3>Günlük Görevler</h3>
+      <p>Bugün kendin için ne yaptın?</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('glow')">
+      <div class="emoji">✨</div>
+      <h3>Glow Up</h3>
+      <p>Kendine yatırım zamanı</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('hair')">
+      <div class="emoji">🎀</div>
+      <h3>Saç Bakımı</h3>
+      <p>Saçlarına biraz sevgi</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('makeup')">
+      <div class="emoji">💄</div>
+      <h3>Makyaj Köşesi</h3>
+      <p>Bugünün makyaj ilhamı</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('water')">
+      <div class="emoji">💧</div>
+      <h3>Su Takibi</h3>
+      <p>Su içmeyi unutma!</p>
+    </div>
+
+    <div class="home-card" onclick="showPage('fun')">
+      <div class="emoji">🤣</div>
+      <h3>Diva Eğlencesi</h3>
+      <p>Biraz da gülelim</p>
+    </div>
+
+  </div>
 </section>
 
-<!-- MOTİVASYON -->
+<!-- DIVA TESTI -->
+<section id="quiz" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfaya Dön</button>
 
-<section id="motivation" class="container">
-    <h2 class="section-title">💗 Diva'nın Motivasyon Köşesi</h2>
-    <p class="subtitle">Bazen ihtiyacın olan tek şey kendine güzel bir söz söylemektir.</p>
+  <div class="section-title">
+    <h2>Sen Hangi Divasın? 💋</h2>
+    <p>Testi çöz, gerçek Diva enerjini keşfet!</p>
+  </div>
 
-    <div class="quote-box">
-        <h3>Bugünün Sana Mesajı ✨</h3>
-        <div id="quoteText">
-            Sen sandığından çok daha güçlüsün! 💗
-        </div>
-        <br>
-        <button class="btn" onclick="newQuote()">BANA BİR SÖZ VER 🎀</button>
+  <div class="panel" id="quizBox">
+    <p>Her soruda sana en yakın cevabı seç. Bakalım hangi Diva çıkacaksın?</p>
+
+    <div class="quiz-question">
+      <h3>1. Sabah uyandığında ilk tepkin ne?</h3>
+      <button class="answer" onclick="answer(0,0,this)">A) Alarmı kapatıp hayatı sorgularım.</button>
+      <button class="answer" onclick="answer(0,1,this)">B) Aynaya bakıp bugün de güzelim derim.</button>
+      <button class="answer" onclick="answer(0,2,this)">C) Kahvemi almadan kimse benimle konuşmasın.</button>
+      <button class="answer" onclick="answer(0,3,this)">D) Bugün yapılacaklar listemi açarım.</button>
     </div>
+
+    <div class="quiz-question">
+      <h3>2. Bir arkadaşın sana “Acil hazırlan çıkıyoruz!” dedi. Ne yaparsın?</h3>
+      <button class="answer" onclick="answer(1,0,this)">A) Pijamamla geliyorum, sorun var mı?</button>
+      <button class="answer" onclick="answer(1,1,this)">B) Kombin yapmam için 2 saat ver.</button>
+      <button class="answer" onclick="answer(1,2,this)">C) Önce nereye gidiyoruz, menüde ne var?</button>
+      <button class="answer" onclick="answer(1,3,this)">D) Hemen hazırlanır, herkesi organize ederim.</button>
+    </div>
+
+    <div class="quiz-question">
+      <h3>3. Bir sorun yaşadığında ne yaparsın?</h3>
+      <button class="answer" onclick="answer(2,0,this)">A) Biraz ağlar, sonra devam ederim.</button>
+      <button class="answer" onclick="answer(2,1,this)">B) Kendime bakım yapıp moralimi düzeltirim.</button>
+      <button class="answer" onclick="answer(2,2,this)">C) Bir şeyler yer, düşünmeye başlarım.</button>
+      <button class="answer" onclick="answer(2,3,this)">D) Çözüm bulana kadar uğraşırım.</button>
+    </div>
+
+    <div class="quiz-question">
+      <h3>4. Alışverişe çıktığında hangisisin?</h3>
+      <button class="answer" onclick="answer(3,0,this)">A) Ne alacağımı unutur, başka şeylerle dönerim.</button>
+      <button class="answer" onclick="answer(3,1,this)">B) Pembe, zarif ve güzel olan her şey benim.</button>
+      <button class="answer" onclick="answer(3,2,this)">C) Atıştırmalık reyonunun müdürüyüm.</button>
+      <button class="answer" onclick="answer(3,3,this)">D) Listeyle gider, planlı alışveriş yaparım.</button>
+    </div>
+
+    <div class="quiz-question">
+      <h3>5. Hayalindeki pazar günü?</h3>
+      <button class="answer" onclick="answer(4,0,this)">A) Bütün gün yatakla bütünleşmek.</button>
+      <button class="answer" onclick="answer(4,1,this)">B) Bakım, alışveriş ve güzel fotoğraflar.</button>
+      <button class="answer" onclick="answer(4,2,this)">C) Film, yemek ve bolca uyku.</button>
+      <button class="answer" onclick="answer(4,3,this)">D) Yeni hedefler, yürüyüş ve üretkenlik.</button>
+    </div>
+
+    <button class="main-btn" onclick="finishQuiz()">Sonucumu Öğren! 🎀</button>
+    <p id="quizWarning" style="color:#b65e82;font-size:12px;margin-top:12px;"></p>
+  </div>
+
+  <div class="panel quiz-result" id="quizResult">
+    <p>Senin Diva enerjin...</p>
+    <h2 id="resultName"></h2>
+    <img id="resultPhoto" src="" alt="Diva test sonucu">
+    <p id="resultDescription"></p>
+    <button class="main-btn" onclick="resetQuiz()">Testi Tekrar Çöz</button>
+    <button class="small-btn" onclick="showPage('home')">Ana Sayfa</button>
+  </div>
 </section>
 
-<!-- CİLT BAKIMI -->
-
-<section id="skincare" class="container">
-    <h2 class="section-title">🫧 Diva'nın Cilt Bakım Dünyası</h2>
-    <p class="subtitle">Her cilt özeldir. Önce kendi cildini tanı!</p>
-
-    <div class="skin-panel">
-        <h3 style="color:#d63384">Cilt tipini seç Diva! 🎀</h3>
-
-        <select id="skinType" onchange="showRoutine()">
-            <option value="">Cilt tipini seç...</option>
-            <option value="dry">Kuru cilt</option>
-            <option value="oily">Yağlı cilt</option>
-            <option value="combination">Karma cilt</option>
-            <option value="normal">Normal cilt</option>
-            <option value="sensitive">Hassas cilt</option>
-        </select>
-
-        <div id="routine" class="routine"></div>
+<!-- GUNUN SOZU -->
+<section id="quote" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Günün Sözü 💌</h2>
+    <p>Bugün kendine güzel bir şey söyle.</p>
+  </div>
+  <div class="panel">
+    <div class="quote" id="quoteText">"Kendine verdiğin değer, en güzel ışıltındır."</div>
+    <div style="text-align:center">
+      <button class="main-btn" onclick="newQuote()">Bana Bir Söz Söyle ♡</button>
     </div>
-
-    <h2 class="section-title">🌸 Cilt Bakımının Temel Adımları</h2>
-
-    <div class="cards">
-        <div class="card">
-            <!-- FOTOĞRAF: Buraya yüz temizleme ürünü fotoğrafı ekle -->
-            <div class="photo-placeholder">
-                📷 Yüz temizleme fotoğrafı
-            </div>
-            <h3>🫧 Temizleme</h3>
-            <p>Cildine uygun nazik bir temizleyici kullan. Sabah ve akşam cildini temizle.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Buraya nemlendirici fotoğrafı ekle -->
-            <div class="photo-placeholder">
-                📷 Nemlendirici fotoğrafı
-            </div>
-            <h3>💧 Nemlendirme</h3>
-            <p>Cilt tipine uygun bir nemlendiriciyle cildinin nem dengesini destekle.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Buraya güneş kremi fotoğrafı ekle -->
-            <div class="photo-placeholder">
-                📷 Güneş kremi fotoğrafı
-            </div>
-            <h3>☀️ Güneş Koruması</h3>
-            <p>Gündüzleri geniş spektrumlu SPF 30 veya üzeri güneş koruyucu kullan.</p>
-        </div>
-    </div>
-
-    <div class="glow-box">
-        <h3>Unutma Diva! 💗</h3>
-        <p>Cilt bakımında önemli olan çok fazla ürün kullanmak değil, cildine uygun ve düzenli bir rutin oluşturmaktır.</p>
-    </div>
+  </div>
 </section>
 
-<!-- GÜNLÜK GÖREVLER -->
+<!-- CILT BAKIMI -->
+<section id="skincare" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Cilt Bakımı 🧴</h2>
+    <p>Önce cilt tipini seç, rutinini keşfet.</p>
+  </div>
 
-<section id="tasks" class="container">
-    <h2 class="section-title">🎯 Bugünün Diva Görevleri</h2>
-    <p class="subtitle">Küçük adımlar, güzel alışkanlıklar!</p>
+  <div class="panel">
+    <h3>Cilt tipin hangisi?</h3>
+    <select id="skinType">
+      <option value="">Cilt tipini seç</option>
+      <option value="dry">Kuru cilt</option>
+      <option value="oily">Yağlı cilt</option>
+      <option value="combination">Karma cilt</option>
+      <option value="normal">Normal cilt</option>
+      <option value="sensitive">Hassas cilt</option>
+    </select>
+    <button class="main-btn" onclick="showRoutine()">Rutinimi Göster</button>
+    <div class="routine" id="routine"></div>
+  </div>
 
-    <div class="task-box">
-        <h3 style="color:#d63384;text-align:center">
-            Bugün kendin için neler yaptın? 🎀
-        </h3>
-
-        <div class="progress">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-
-        <p id="progressText" style="text-align:center;color:#a76b88">
-            0 / 6 görev tamamlandı
-        </p>
-
-        <div id="taskList">
-            <label class="task"><input type="checkbox" onchange="updateTasks()"> 💧 Bir bardak su içtim.</label>
-            <label class="task"><input type="checkbox" onchange="updateTasks()"> 🫧 Cildimi temizledim.</label>
-            <label class="task"><input type="checkbox" onchange="updateTasks()"> 🌸 Nemlendiricimi sürdüm.</label>
-            <label class="task"><input type="checkbox" onchange="updateTasks()"> ☀️ Güneş kremimi kullandım.</label>
-            <label class="task"><input type="checkbox" onchange="updateTasks()"> 💗 Kendime güzel bir söz söyledim.</label>
-            <label class="task"><input type="checkbox" onchange="updateTasks()"> 🧘 Kendime zaman ayırdım.</label>
-        </div>
-
-        <p id="taskMessage" style="text-align:center;color:#d63384;margin-top:15px;font-weight:bold"></p>
+  <div class="panel">
+    <h3>Bakım ürünleri köşesi 🎀</h3>
+    <div class="photo-grid">
+      <div class="photo-placeholder">
+        <img src="temizleyici.jpg" alt="Temizleyici">
+      </div>
+      <div class="photo-placeholder">
+        <img src="nemlendirici.jpg" alt="Nemlendirici">
+      </div>
+      <div class="photo-placeholder">
+        <img src="gunes-kremi.jpg" alt="Güneş kremi">
+      </div>
     </div>
+    <p style="margin-top:12px">Fotoğrafları kendi ürün görsellerinle değiştirebilirsin.</p>
+  </div>
+</section>
+
+<!-- GUNLUK GOREVLER -->
+<section id="tasks" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Günlük Diva Görevleri 📝</h2>
+    <p>Küçük adımlar, güzel alışkanlıklar.</p>
+  </div>
+  <div class="panel">
+    <h3>Bugünkü görevlerin</h3>
+    <div class="task"><input type="checkbox" onchange="updateTasks()"> Su içmeyi unutma 💧</div>
+    <div class="task"><input type="checkbox" onchange="updateTasks()"> Cilt bakımını yap 🧴</div>
+    <div class="task"><input type="checkbox" onchange="updateTasks()"> 15 dakika hareket et 🚶‍♀️</div>
+    <div class="task"><input type="checkbox" onchange="updateTasks()"> Kendine vakit ayır ♡</div>
+    <div class="task"><input type="checkbox" onchange="updateTasks()"> Bir şeyler oku 📖</div>
+    <div class="task"><input type="checkbox" onchange="updateTasks()"> Odanı toparla 🎀</div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="taskCount" style="margin-top:10px">0 / 6 görev tamamlandı.</p>
+  </div>
 </section>
 
 <!-- GLOW UP -->
-
-<section id="glow" class="container">
-    <h2 class="section-title">✨ GLOW UP ZAMANI</h2>
-    <p class="subtitle">Güzellik sadece dış görünüşten ibaret değildir.</p>
-
-    <div class="cards">
-        <div class="card">
-            <!-- FOTOĞRAF: Buraya kitap ve kahve fotoğrafı ekle -->
-            <div class="photo-placeholder">📷 Kendine zaman ayırma fotoğrafı</div>
-            <h3>📖 Kendini Geliştir</h3>
-            <p>Kitap oku, yeni şeyler öğren ve kendine yatırım yap.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Buraya spor fotoğrafı ekle -->
-            <div class="photo-placeholder">📷 Hareket ve spor fotoğrafı</div>
-            <h3>🧘 Hareket Et</h3>
-            <p>Yürüyüş yap, dans et veya sevdiğin bir aktiviteyi gerçekleştir.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Buraya kişisel bakım fotoğrafı ekle -->
-            <div class="photo-placeholder">📷 Self-care fotoğrafı</div>
-            <h3>🛁 Kendini Şımart</h3>
-            <p>Dinlen, sevdiğin müziği aç ve kendine vakit ayır.</p>
-        </div>
+<section id="glow" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Glow Up Köşesi ✨</h2>
+    <p>Güzellik sadece dış görünüşten ibaret değil.</p>
+  </div>
+  <div class="panel">
+    <h3>Kendine yatırım yap</h3>
+    <ul>
+      <li>Kendine güvenini geliştirecek şeyler yap.</li>
+      <li>Düzenli uyumaya özen göster.</li>
+      <li>Sevdiğin bir aktiviteye zaman ayır.</li>
+      <li>Hedeflerini küçük adımlara böl.</li>
+      <li>Kendini başkalarıyla kıyaslama.</li>
+    </ul>
+    <div class="photo-grid">
+      <div class="photo-placeholder"><img src="glow1.jpg" alt="Glow up ilhamı"></div>
+      <div class="photo-placeholder"><img src="glow2.jpg" alt="Glow up ilhamı"></div>
+      <div class="photo-placeholder"><img src="glow3.jpg" alt="Glow up ilhamı"></div>
     </div>
+  </div>
 </section>
 
-<!-- SAÇ BAKIMI -->
-
-<section id="hair" class="container">
-    <h2 class="section-title">🎀 Saç Bakım Rehberi</h2>
-    <p class="subtitle">Saçlarına hak ettiği ilgiyi göster!</p>
-
-    <div class="cards">
-        <div class="card">
-            <!-- FOTOĞRAF: Şampuan fotoğrafı -->
-            <div class="photo-placeholder">📷 Şampuan fotoğrafı</div>
-            <h3>🫧 Doğru Temizlik</h3>
-            <p>Saç ve saç derisi tipine uygun şampuan seç. Saçını ihtiyacına göre yıka.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Saç kremi fotoğrafı -->
-            <div class="photo-placeholder">📷 Saç kremi fotoğrafı</div>
-            <h3>🌸 Saç Kremi</h3>
-            <p>Saç boylarına ve uçlarına uygun saç kremi kullan.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Saç maskesi fotoğrafı -->
-            <div class="photo-placeholder">📷 Saç maskesi fotoğrafı</div>
-            <h3>💗 Saç Maskesi</h3>
-            <p>Saçının ihtiyacına uygun bakım maskelerini ürün talimatlarına göre kullan.</p>
-        </div>
+<!-- SAC BAKIMI -->
+<section id="hair" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Saç Bakımı 🎀</h2>
+    <p>Saçlarına hak ettiği ilgiyi göster.</p>
+  </div>
+  <div class="panel">
+    <h3>Saç bakımının küçük sırları</h3>
+    <ul>
+      <li>Saç tipine uygun şampuan seç.</li>
+      <li>Saç uçlarına saç kremi uygula.</li>
+      <li>Isı kullanmadan önce ısı koruyucu kullan.</li>
+      <li>Saçını nazikçe tara.</li>
+      <li>İhtiyacına göre bakım maskesi kullan.</li>
+    </ul>
+    <div class="photo-grid">
+      <div class="photo-placeholder"><img src="sac1.jpg" alt="Saç bakımı"></div>
+      <div class="photo-placeholder"><img src="sac2.jpg" alt="Saç bakımı"></div>
+      <div class="photo-placeholder"><img src="sac3.jpg" alt="Saç bakımı"></div>
     </div>
-
-    <div class="glow-box">
-        <h3>Saçların da Bir Diva! 👑</h3>
-        <p>Isı kullanırken ısı koruyucu tercih et. Saçını gereksiz yere yüksek ısıya maruz bırakma.</p>
-    </div>
+  </div>
 </section>
 
 <!-- MAKYAJ -->
-
-<section id="makeup" class="container">
-    <h2 class="section-title">💄 Diva'nın Makyaj Masası</h2>
-    <p class="subtitle">Kendi tarzını keşfet ve güzelliğini yansıt!</p>
-
-    <div class="cards">
-        <div class="card">
-            <!-- FOTOĞRAF: Doğal makyaj fotoğrafı -->
-            <div class="photo-placeholder">📷 Doğal makyaj fotoğrafı</div>
-            <h3>🌷 Natural Makeup</h3>
-            <p>Hafif ten ürünü, allık, maskara ve doğal dudak tonları.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Pembe makyaj fotoğrafı -->
-            <div class="photo-placeholder">📷 Pembe makyaj fotoğrafı</div>
-            <h3>🎀 Pink Girl</h3>
-            <p>Pembe allık, ışıltılı far ve parlak dudaklar.</p>
-        </div>
-
-        <div class="card">
-            <!-- FOTOĞRAF: Gece makyajı fotoğrafı -->
-            <div class="photo-placeholder">📷 Gece makyajı fotoğrafı</div>
-            <h3>✨ Glam Makeup</h3>
-            <p>Belirgin göz makyajı, eyeliner ve iddialı dudak tonları.</p>
-        </div>
+<section id="makeup" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Makyaj Köşesi 💄</h2>
+    <p>Bugünün görünümünü seç!</p>
+  </div>
+  <div class="panel">
+    <h3>Üç farklı makyaj havası</h3>
+    <div class="photo-grid">
+      <div class="photo-placeholder"><img src="makyaj1.jpg" alt="Doğal makyaj"></div>
+      <div class="photo-placeholder"><img src="makyaj2.jpg" alt="Pembe makyaj"></div>
+      <div class="photo-placeholder"><img src="makyaj3.jpg" alt="Gece makyajı"></div>
     </div>
+    <p style="margin-top:15px">Doğal, pembe veya iddialı... Bugün hangisi sensin?</p>
+  </div>
 </section>
 
-<!-- KOMİK BÖLÜM -->
-
-<section class="container">
-    <h2 class="section-title">😂 Diva'nın Gerçekleri</h2>
-
-    <div class="funny">
-        <h3 style="color:#d63384">Diva, biraz gülmeye ne dersin?</h3>
-
-        <div id="funnyText">
-            Erkekler mi? Benim bugün nemlendiricimle randevum var. 💅
-        </div>
-
-        <button class="btn" onclick="newFunny()">BİR TANE DAHA! 😂</button>
-    </div>
+<!-- SU TAKIBI -->
+<section id="water" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Su Takibi 💧</h2>
+    <p>Kendine küçük bir iyilik yap.</p>
+  </div>
+  <div class="panel" style="text-align:center">
+    <h3>Bugün kaç bardak su içtin?</h3>
+    <div style="font-size:45px;margin:15px" id="waterCount">0 💧</div>
+    <button class="main-btn" onclick="changeWater(1)">+ Bir Bardak</button>
+    <button class="small-btn" onclick="changeWater(-1)">Bir Bardak Geri Al</button>
+    <p id="waterMessage" style="margin-top:15px">Küçük yudumlarla başla!</p>
+  </div>
 </section>
 
-<!-- HAKKIMIZDA -->
-
-<section id="about" class="container">
-    <h2 class="section-title">💌 Hakkımızda</h2>
-
-    <div class="glow-box">
-        <h3>Bir Diva'nın Tarzı Başkadır!</h3>
-        <p>
-        Divalar Kulübü; kişisel bakım, güzellik, motivasyon
-        ve kendini sevme üzerine hazırlanmış eğlenceli bir
-        dijital yaşam alanıdır.
-        </p>
-        <br>
-        <p>
-        Burada amacımız yalnızca güzel görünmek değil,
-        kendimize değer vermeyi ve kendimizin en iyi
-        versiyonu olmayı hatırlamaktır.
-        </p>
-        <br>
-        <strong>Çünkü her kadın kendi hayatının divasıdır! 🎀</strong>
+<!-- EGLENCE -->
+<section id="fun" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="section-title">
+    <h2>Diva Eğlencesi 🤣</h2>
+    <p>Biraz kahkaha iyi gelir.</p>
+  </div>
+  <div class="panel">
+    <div class="quote" id="funText">Diyetin ilk günü: Ben artık değiştim. İkinci gün: Patates kızartması nerede?</div>
+    <div style="text-align:center">
+      <button class="main-btn" onclick="newFun()">Bir Tane Daha Söyle 😂</button>
     </div>
+  </div>
 </section>
+
+</main>
 
 <footer>
-    Made with ♥ for all divas 🎀
-    <br><br>
-    © 2026 Divalar Kulübü
+  Divalar Kulübü 🎀 | Kendine iyi bak, Diva!
 </footer>
 
-<!-- SU KONTROLÜ PENCERESİ -->
-
-<div class="modal" id="waterModal">
-    <div class="modal-content">
-        <div style="font-size:55px">🎀💧🎀</div>
-
-        <h2>HEY DİVA!</h2>
-        <h3 style="color:#b52d72">Bugün yeterince su içtin mi?</h3>
-
-        <p>Önce kendine küçük bir iyilik yapmayı unutma! 💗</p>
-
-        <div class="modal-buttons" id="waterButtons">
-            <button class="btn" onclick="answerWater(true)">EVET! 💗</button>
-            <button class="btn btn-light" onclick="answerWater(false)">HAYIR 🥺</button>
-        </div>
-
-        <div class="modal-result" id="waterResult"></div>
-
-        <br>
-        <button class="btn" id="continueButton" style="display:none" onclick="goSkin()">
-            CİLT BAKIMINA GİT ♡
-        </button>
-
-        <br><br>
-        <button class="btn btn-light" onclick="closeWater()" style="font-size:11px">
-            ŞİMDİ DEĞİL
-        </button>
-    </div>
-</div>
-
 <script>
-
-/* YILDIZLAR */
-
-const sparkleBox = document.getElementById("sparkles");
-
-for(let i=0;i<35;i++){
-    const star=document.createElement("span");
-    star.className="sparkle";
-    star.innerHTML="✧";
-    star.style.left=Math.random()*100+"%";
-    star.style.top=Math.random()*100+"%";
-    star.style.fontSize=(12+Math.random()*18)+"px";
-    star.style.animationDelay=Math.random()*4+"s";
-    sparkleBox.appendChild(star);
+/* SAYFA GEÇİŞLERİ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 /* MOTİVASYON SÖZLERİ */
-
-const quotes=[
-"Sen sandığından çok daha güçlüsün! 💗",
-"Kendine inan, çünkü sen harikasın! 🎀",
-"Kimsenin ışığını söndürmesine izin verme. ✨",
-"Bugün kendin için güzel bir şey yap.",
-"Sen başkasının onayına ihtiyaç duymayacak kadar değerlisin.",
-"Küçük adımlar da büyük değişimler yaratır. 🌸",
-"Kendini sevdiğin gün, hayatın güzelleşmeye başlar.",
-"Sen kendi hikâyenin başrolüsün! 👑",
-"Mükemmel olmak zorunda değilsin, kendin olman yeterli.",
-"Unutma Diva, sen bir tanesin! 💋"
+const quotes = [
+  "Kendine verdiğin değer, en güzel ışıltındır. ♡",
+  "Küçük adımlar da seni hayallerine götürür.",
+  "Sen kendi hikâyenin başrolüsün.",
+  "Bugün kendin için güzel bir şey yap.",
+  "Kendini sevmek bir lüks değil, ihtiyaçtır.",
+  "Işığını kimsenin söndürmesine izin verme.",
+  "Mükemmel olmak zorunda değilsin, kendin olman yeterli."
 ];
 
-let lastQuote=-1;
-
-function newQuote(){
-    let index;
-    do {
-        index=Math.floor(Math.random()*quotes.length);
-    } while(index===lastQuote);
-
-    lastQuote=index;
-    const box=document.getElementById("quoteText");
-    box.style.animation="none";
-    void box.offsetWidth;
-    box.innerText=quotes[index];
-    box.style.animation="appear .4s";
+function newQuote() {
+  document.getElementById('quoteText').textContent =
+    '"' + quotes[Math.floor(Math.random()*quotes.length)] + '"';
 }
-
-/* SU SORUSU */
-
-function answerWater(answer){
-
-    const modal=document.getElementById("waterModal");
-    const result=document.getElementById("waterResult");
-
-    result.classList.add("show");
-    document.getElementById("waterButtons").style.display="none";
-    document.getElementById("continueButton").style.display="inline-block";
-
-    if(answer){
-        modal.classList.remove("sad-mode");
-
-        result.innerHTML=`
-        <div style="font-size:45px">🥳💗🎉</div>
-        <h3>YAAAAAY DİVA!</h3>
-        <p>İşte benim bilinçli ve kendine bakan divam!</p>
-        <p>Bugün kendine güzel bir iyilik yaptın. ✨</p>
-        `;
-
-        confetti();
-    }
-    else{
-        modal.classList.add("sad-mode");
-
-        result.innerHTML=`
-        <div style="font-size:45px">🥺💧</div>
-        <h3>AŞK OLSUN DİVA!</h3>
-        <p>Susuzluktan bir kaktüse dönüşmeni istemiyoruz. 🌵</p>
-        <p>Hadi bir bardak su içmeyi hatırla. Yine de seni seviyoruz! 💗</p>
-        `;
-    }
-}
-
-function openWater(){
-    const modal=document.getElementById("waterModal");
-    modal.classList.add("active");
-    modal.classList.remove("sad-mode");
-
-    document.getElementById("waterButtons").style.display="flex";
-    document.getElementById("waterResult").classList.remove("show");
-    document.getElementById("continueButton").style.display="none";
-}
-
-function closeWater(){
-    document.getElementById("waterModal").classList.remove("active");
-}
-
-function goSkin(){
-    closeWater();
-    document.getElementById("skincare").scrollIntoView({behavior:"smooth"});
-}
-
-/* MENÜDE CİLT BAKIMINA TIKLAMA */
-
-document.querySelectorAll('[data-gate="true"]').forEach(link=>{
-    link.addEventListener("click",function(e){
-        e.preventDefault();
-        openWater();
-    });
-});
 
 /* CİLT TİPİNE GÖRE RUTİN */
+function showRoutine() {
+  const type = document.getElementById('skinType').value;
+  const box = document.getElementById('routine');
 
-const routines={
-    dry:{
-        title:"🌸 Kuru Cilt Rutini",
-        text:[
-        "Sabah: Nazik ve kurutmayan bir temizleyici kullan.",
-        "Nemlendirme: Seramid veya gliserin içeren nemlendirici tercih edebilirsin.",
-        "Gündüz: SPF 30 veya üzeri güneş koruyucu kullan.",
-        "Akşam: Cildini temizle ve nemlendiricini uygula."
-        ]
-    },
-    oily:{
-        title:"💧 Yağlı Cilt Rutini",
-        text:[
-        "Sabah: Nazik, cildi tahriş etmeyen bir temizleyici kullan.",
-        "Nemlendirme: Hafif, gözenekleri tıkamayan nemlendirici seç.",
-        "Gündüz: SPF 30 veya üzeri güneş koruyucu uygula.",
-        "Akşam: Cildini nazikçe temizle ve nemlendir."
-        ]
-    },
-    combination:{
-        title:"🌷 Karma Cilt Rutini",
-        text:[
-        "Sabah: Nazik bir yüz temizleyici kullan.",
-        "Nemlendirme: Hafif yapılı bir nemlendirici tercih et.",
-        "Gündüz: SPF 30 veya üzeri güneş koruyucu kullan.",
-        "Akşam: Temizleme ve nemlendirme adımlarını tekrarla."
-        ]
-    },
-    normal:{
-        title:"💗 Normal Cilt Rutini",
-        text:[
-        "Sabah: Nazik bir temizleyici ile yüzünü temizle.",
-        "Nemlendirme: Cildinin ihtiyacına uygun nemlendirici uygula.",
-        "Gündüz: SPF 30 veya üzeri güneş koruyucu kullan.",
-        "Akşam: Cildini temizle ve nemlendir."
-        ]
-    },
-    sensitive:{
-        title:"🦢 Hassas Cilt Rutini",
-        text:[
-        "Sabah: Parfümsüz, nazik bir temizleyici kullan.",
-        "Nemlendirme: Hassas ciltlere uygun, sade içerikli nemlendirici tercih et.",
-        "Gündüz: Hassas ciltlerle uyumlu SPF 30 veya üzeri koruyucu kullan.",
-        "Akşam: Nazikçe temizle ve nemlendir. Yeni ürünleri önce küçük bir bölgede dene."
-        ]
-    }
-};
+  const routines = {
+    dry: "<h3>Kuru Cilt Rutini</h3><p>1. Nazik ve kurutmayan temizleyici kullan.<br>2. Yoğun nemlendirici uygula.<br>3. Gündüz SPF 30+ güneş koruyucu kullan.<br>4. Cildin ihtiyaç duyuyorsa nemlendirici serum ekle.</p>",
+    oily: "<h3>Yağlı Cilt Rutini</h3><p>1. Nazik temizleyici kullan.<br>2. Hafif, gözenek tıkamayan nemlendirici seç.<br>3. Gündüz SPF 30+ güneş koruyucu uygula.<br>4. Cildini aşırı yıkayarak kurutma.</p>",
+    combination: "<h3>Karma Cilt Rutini</h3><p>1. Nazik temizleyici kullan.<br>2. Hafif nemlendirici uygula.<br>3. Gündüz SPF 30+ güneş koruyucu kullan.<br>4. Kuru ve yağlı bölgelerin ihtiyaçlarını ayrı değerlendir.</p>",
+    normal: "<h3>Normal Cilt Rutini</h3><p>1. Nazik temizleyici kullan.<br>2. Cildini nemlendir.<br>3. Her sabah SPF 30+ güneş koruyucu uygula.<br>4. Düzenli ama sade bir rutin sürdür.</p>",
+    sensitive: "<h3>Hassas Cilt Rutini</h3><p>1. Parfümsüz, nazik temizleyici tercih et.<br>2. Basit içerikli nemlendirici kullan.<br>3. Güneş koruyucu uygula.<br>4. Yeni ürünleri önce küçük bir alanda dene.</p>"
+  };
 
-function showRoutine(){
-    const type=document.getElementById("skinType").value;
-    const box=document.getElementById("routine");
+  if(!type) {
+    box.style.display='block';
+    box.innerHTML="Önce cilt tipini seçmelisin. ♡";
+    return;
+  }
 
-    if(!type){
-        box.classList.remove("show");
-        return;
-    }
-
-    const data=routines[type];
-
-    box.innerHTML=`
-    <h3>${data.title}</h3>
-    <ul>${data.text.map(item=>`<li>${item}</li>`).join("")}</ul>
-    <p style="margin-top:15px;color:#a76b88;font-size:12px">
-    Not: Bu genel bilgilendirmedir. Cilt sorunlarında dermatoloji uzmanına danış.
-    </p>
-    `;
-
-    box.classList.add("show");
+  box.innerHTML=routines[type] + "<p><small>Not: Bu genel bir bakım rehberidir. Tahriş veya devam eden cilt sorunun varsa dermatoloğa danış.</small></p>";
+  box.style.display='block';
 }
 
 /* GÜNLÜK GÖREVLER */
+function updateTasks() {
+  const checks = document.querySelectorAll('#tasks input[type="checkbox"]');
+  const done = [...checks].filter(c => c.checked).length;
+  document.getElementById('progressBar').style.width=(done/6*100)+'%';
+  document.getElementById('taskCount').textContent=done+' / 6 görev tamamlandı.';
 
-function updateTasks(){
-
-    const checks=document.querySelectorAll("#taskList input");
-    const total=checks.length;
-
-    let completed=0;
-
-    checks.forEach(check=>{
-        if(check.checked) completed++;
-    });
-
-    const percent=(completed/total)*100;
-
-    document.getElementById("progressBar").style.width=percent+"%";
-
-    document.getElementById("progressText").innerText=
-    completed+" / "+total+" görev tamamlandı";
-
-    let message="";
-
-    if(completed===0){
-        message="Hadi Diva, küçük bir adımla başla! 💗";
-    }
-    else if(completed<3){
-        message="Güzel gidiyorsun, devam et! 🌸";
-    }
-    else if(completed<6){
-        message="Neredeyse bütün görevler tamam! ✨";
-    }
-    else{
-        message="TÜM GÖREVLER TAMAMLANDI! SEN BİR EFSANESİN! 🥳";
-        confetti();
-    }
-
-    document.getElementById("taskMessage").innerText=message;
+  if(done===6) {
+    document.getElementById('taskCount').textContent='Tebrikler Diva! Bugün kendin için harika işler yaptın! 🎀';
+  }
 }
 
-/* KOMİK SÖZLER */
+/* SU TAKİBİ */
+let water=0;
+function changeWater(n) {
+  water=Math.max(0,water+n);
+  document.getElementById('waterCount').textContent=water+' 💧';
+  document.getElementById('waterMessage').textContent =
+    water===0 ? 'Küçük yudumlarla başla!' :
+    water<4 ? 'Güzel gidiyorsun, devam! ♡' :
+    water<8 ? 'Harika gidiyorsun Diva! 🎀' :
+    'Kendi ihtiyacına göre su içmeyi sürdür. ♡';
+}
 
-const funny=[
-"Erkekler mi? Benim bugün nemlendiricimle randevum var. 💅",
-"Hayat kısa, maskeni tak ve devam et. 🎀",
-"Param yok ama bakım rutinim var. Öncelikler Diva! 😂",
-"Bugün de kimseye kendimi açıklamıyorum, sadece eyeliner çekiyorum.",
-"Eski sevgili mi? Ben artık eski fondötenimi bile kullanmıyorum.",
-"Bir Diva ağlamaz... sadece maskarası akmıştır. 🥺",
-"Benimle uğraşacağına git cilt bariyerini onar.",
-"Hayatımda tek istediğim şey: pürüzsüz bir eyeliner ve huzur.",
-"Drama istemiyorum, sadece yeni bir allık istiyorum. 💗",
-"Özgüvenim yüksek, su tüketimim bazen düşük. 😂"
+/* EĞLENCELİ MESAJLAR */
+const funs=[
+  "Diyetin ilk günü: Ben artık değiştim. İkinci gün: Patates kızartması nerede?",
+  "Ben geç kalmam, dünya benim hazırlanmamı bekler.",
+  "Param yok demiyorum, param şu an başka bir hayat yaşıyor.",
+  "Bugün çok üretken olacaktım ama yatağım beni bırakmadı.",
+  "Cildime bakım yapıyorum, hayatıma da bir bakım lazım.",
+  "Alışverişe sadece bakmaya gittim. Poşetler kendi geldi."
 ];
 
-let lastFunny=-1;
-
-function newFunny(){
-
-    let index;
-
-    do{
-        index=Math.floor(Math.random()*funny.length);
-    }while(index===lastFunny);
-
-    lastFunny=index;
-
-    const box=document.getElementById("funnyText");
-
-    box.style.animation="none";
-    void box.offsetWidth;
-    box.innerText=funny[index];
-    box.style.animation="appear .4s";
+function newFun() {
+  document.getElementById('funText').textContent=funs[Math.floor(Math.random()*funs.length)];
 }
 
-/* KONFETİ */
+/* DIVA TESTİ */
+let answers=[null,null,null,null,null];
+const scores=[0,0,0,0];
 
-function confetti(){
+function answer(question, type, button) {
+  answers[question]=type;
+  const parent=button.parentElement;
+  parent.querySelectorAll('.answer').forEach(b=>b.classList.remove('selected'));
+  button.classList.add('selected');
+}
 
-    const emojis=["💗","🎀","✨","💖","🌸","🥳"];
+function finishQuiz() {
+  if(answers.includes(null)) {
+    document.getElementById('quizWarning').textContent='Diva, bütün soruları cevaplamalısın! ♡';
+    return;
+  }
 
-    for(let i=0;i<45;i++){
+  scores.fill(0);
+  answers.forEach(a=>scores[a]++);
 
-        const piece=document.createElement("div");
+  const winner=scores.indexOf(Math.max(...scores));
 
-        piece.className="confetti";
-        piece.innerText=emojis[Math.floor(Math.random()*emojis.length)];
-
-        piece.style.left=Math.random()*100+"%";
-        piece.style.animationDelay=Math.random()+"s";
-
-        document.body.appendChild(piece);
-
-        setTimeout(()=>piece.remove(),4000);
+  const results=[
+    {
+      name:'Rahatına Düşkün Diva 💤',
+      desc:'Sen hayatı biraz akışına bırakan, konforuna düşkün ve eğlenceli bir Divasın. Planlar değişebilir ama rahatından ödün vermezsin!',
+      photo:'diva1.jpg'
+    },
+    {
+      name:'Coquette Diva 🎀',
+      desc:'Zarafet, güzellik ve estetik senin işin! Küçük detayları seversin. Hayatın biraz pembe, biraz ışıltılı olmalı!',
+      photo:'diva2.jpg'
+    },
+    {
+      name:'Tatlı Diva 🍓',
+      desc:'Hayatın tadını çıkarmayı bilen, keyfine düşkün ve neşeli bir Divasın. Senin enerjin bulunduğun ortamı güzelleştiriyor!',
+      photo:'diva3.jpg'
+    },
+    {
+      name:'Boss Diva 👑',
+      desc:'Hedefleri olan, güçlü ve planlı bir Divasın. Ne istediğini biliyorsun ve bunun için çalışmaktan korkmuyorsun!',
+      photo:'diva4.jpg'
     }
+  ];
+
+  const result=results[winner];
+
+  document.getElementById('resultName').textContent=result.name;
+  document.getElementById('resultDescription').textContent=result.desc;
+  document.getElementById('resultPhoto').src=result.photo;
+  document.getElementById('resultPhoto').alt=result.name;
+
+  document.getElementById('quizBox').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('quizWarning').textContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function resetQuiz() {
+  answers=[null,null,null,null,null];
+  scores.fill(0);
+
+  document.querySelectorAll('.answer').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('quizBox').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizWarning').textContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 </script>
 
 </body>
 </html>
-
